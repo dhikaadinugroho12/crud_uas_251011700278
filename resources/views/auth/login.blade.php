@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login Admin</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
@@ -33,6 +34,7 @@
                     <div class="card-body p-4">
 
                         <h4 class="text-center mb-2">Login Admin</h4>
+
                         <p class="text-center text-muted mb-4">
                             Sistem Informasi Lapangan Olahraga
                         </p>
@@ -45,7 +47,7 @@
 
                         @if ($errors->any())
                             <div class="alert alert-danger">
-                                Periksa kembali username dan password.
+                                Periksa kembali email dan password.
                             </div>
                         @endif
 
@@ -53,18 +55,28 @@
                             @csrf
 
                             <div class="mb-3">
-                                <label class="form-label">Username</label>
-                                <input type="text" name="username" class="form-control" required>
+                                <label class="form-label">Email</label>
+                                <input type="email" name="email" class="form-control" placeholder="Masukkan email"
+                                    value="{{ old('email') }}" required>
                             </div>
 
                             <div class="mb-3">
                                 <label class="form-label">Password</label>
-                                <input type="password" name="password" class="form-control" required>
+                                <input type="password" name="password" class="form-control"
+                                    placeholder="Masukkan password" required>
                             </div>
 
-                            <button class="btn btn-success w-100">
+                            <button type="submit" class="btn btn-success w-100">
                                 Login
                             </button>
+
+                            <div class="mt-3 p-3 bg-light rounded">
+                                <small class="text-muted">
+                                    <strong>Petunjuk Login:</strong><br>
+                                    1. Email : dhikangrh9@gmail.com<br>
+                                    2. Password : admin123<br>
+                                </small>
+                            </div>
                         </form>
 
                         <div class="text-center mt-3">
