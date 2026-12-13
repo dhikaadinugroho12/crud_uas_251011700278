@@ -1,0 +1,9 @@
+kind: wasmer.io/App.v0
+name: crud_uas_251011700278
+owner: dhikaadinugroho12
+
+package: .
+
+volumes:
+  - name: lapangan-images
+    mount: /app/public/lapangan
