@@ -127,6 +127,11 @@
 
                                     <td>
                                         <div class="d-flex gap-1">
+                                            <a href="{{ route('admin.lapangan.show', $lapangan->id) }}"
+                                                class="btn btn-info btn-sm text-white">
+                                                Detail
+                                            </a>
+
                                             <a href="{{ route('admin.lapangan.edit', $lapangan->id) }}"
                                                 class="btn btn-warning btn-sm">
                                                 Edit

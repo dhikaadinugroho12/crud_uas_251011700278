@@ -16,6 +16,14 @@ class LapanganController extends Controller
         return view('admin.lapangan.index', compact('lapangans'));
     }
 
+    // Menampilkan detail lapangan
+    public function show($id)
+    {
+        $lapangan = Lapangan::findOrFail($id);
+
+        return view('admin.lapangan.show', compact('lapangan'));
+    }
+
     public function create()
     {
         return view('admin.lapangan.create');

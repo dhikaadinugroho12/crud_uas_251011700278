@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\LapanganController;
@@ -19,11 +20,29 @@ Route::get('/about', function () {
 });
 
 // Halaman Data Lapangan
-Route::get('/data-lapangan', function () {
-    $lapangans = Lapangan::latest()->get();
+Route::get('/data-lapangan', function (Request $request) {
+
+    $query = Lapangan::query();
+
+    if ($request->filled('search')) {
+        $search = $request->search;
+
+        $query->where(function ($q) use ($search) {
+            $q->where('nama_lapangan', 'like', "%$search%")
+                ->orWhere('jenis', 'like', "%$search%")
+                ->orWhere('lokasi', 'like', "%$search%");
+        });
+    }
+
+    $lapangans = $query->latest()->paginate(6)->withQueryString();
 
     return view('lapangan', compact('lapangans'));
 });
+
+// Halaman Detail Lapangan
+Route::get('/data-lapangan/{lapangan}', function (Lapangan $lapangan) {
+    return view('detail-lapangan', compact('lapangan'));
+})->name('lapangan.detail');
 
 // Halaman Contact
 Route::get('/contact', function () {
@@ -44,8 +63,7 @@ Route::middleware('auth')->group(function () {
         ->name('admin.lapangan.pdf');
 
     Route::resource('/admin/lapangan', LapanganController::class)
-        ->except(['show'])
-        ->names('admin.lapangan');
+    ->names('admin.lapangan');
 
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');

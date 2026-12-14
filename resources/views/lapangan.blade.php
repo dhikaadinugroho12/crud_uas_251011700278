@@ -90,6 +90,20 @@
             font-size: 13px;
         }
 
+        .pagination {
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .page-item.active .page-link {
+            background: #176b4b;
+            border-color: #176b4b;
+        }
+
+        .page-link {
+            color: #176b4b;
+        }
+
         footer {
             background: #20252b;
             color: white;
@@ -121,9 +135,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link active" href="/data-lapangan">
-                            Data Lapangan
-                        </a>
+                        <a class="nav-link active" href="/data-lapangan">Data Lapangan</a>
                     </li>
 
                     <li class="nav-item">
@@ -135,16 +147,13 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('login') }}">
-                            Admin Login
-                        </a>
+                        <a class="nav-link" href="{{ route('login') }}">Admin Login</a>
                     </li>
 
                 </ul>
             </div>
         </div>
     </nav>
-
 
     <!-- Judul Halaman -->
     <section class="judul">
@@ -159,9 +168,30 @@
         </div>
     </section>
 
-
     <!-- Daftar Lapangan -->
     <section class="container py-5">
+
+        <!-- Search -->
+        <form action="{{ url('/data-lapangan') }}" method="GET" class="mb-4">
+            <div class="row">
+                <div class="col-md-6 col-lg-5">
+                    <div class="input-group">
+                        <input type="text" name="search" class="form-control"
+                            placeholder="Cari nama, jenis, atau lokasi lapangan..." value="{{ request('search') }}">
+
+                        <button type="submit" class="btn btn-hijau">
+                            Cari
+                        </button>
+
+                        @if (request('search'))
+                            <a href="{{ url('/data-lapangan') }}" class="btn btn-secondary">
+                                Reset
+                            </a>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </form>
 
         <div class="row g-4">
 
@@ -203,30 +233,34 @@
                                 </span>
                             </p>
 
-                            <a href="/data-lapangan" class="btn btn-hijau w-100 mt-2">
-                                Lihat Data
+                            <a href="{{ route('lapangan.detail', $lapangan->id) }}" class="btn btn-hijau w-100 mt-2">
+                                Lihat Detail
                             </a>
 
                         </div>
-
                     </div>
-
                 </div>
 
             @empty
 
                 <div class="col-12 text-center py-5">
-                    <h5>Belum ada data lapangan.</h5>
+                    <h5>Data lapangan tidak ditemukan.</h5>
                     <p class="text-secondary">
-                        Data lapangan belum tersedia.
+                        Silakan coba kata pencarian lainnya.
                     </p>
                 </div>
             @endforelse
 
         </div>
 
-    </section>
+        <!-- Pagination -->
+        @if ($lapangans->hasPages())
+            <div class="mt-4">
+                {{ $lapangans->links('pagination::bootstrap-5') }}
+            </div>
+        @endif
 
+    </section>
 
     <!-- Footer -->
     <footer>
