@@ -8,12 +8,21 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            font-size: 12px;
+            font-size: 11px;
+            color: #252a2e;
         }
 
         h2 {
             text-align: center;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .subjudul {
+            text-align: center;
             margin-bottom: 20px;
+            color: #555;
+            font-size: 11px;
         }
 
         table {
@@ -23,36 +32,55 @@
 
         th,
         td {
-            border: 1px solid #000;
-            padding: 8px;
+            border: 1px solid #555;
+            padding: 7px;
             text-align: left;
             vertical-align: middle;
         }
 
         th {
-            background-color: #ddd;
+            background-color: #252a2e;
+            color: #fff;
+            text-align: center;
+        }
+
+        td.nomor {
+            text-align: center;
+        }
+
+        td.gambar {
+            text-align: center;
+            width: 90px;
         }
 
         img {
             width: 75px;
             height: 55px;
         }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 10px;
+            text-align: right;
+            color: #555;
+        }
     </style>
 </head>
 
 <body>
 
-    <h2>Laporan Data Lapangan Olahraga</h2>
+    <h2>LAPORAN DATA LAPANGAN OLAHRAGA</h2>
+    <p class="subjudul">Daftar Data Lapangan Olahraga</p>
 
     <table>
         <thead>
             <tr>
-                <th>ID</th>
-                <th>Gambar</th>
-                <th>Nama Lapangan</th>
-                <th>Jenis</th>
-                <th>Lokasi</th>
-                <th>Kondisi</th>
+                <th width="5%">ID</th>
+                <th width="17%">Gambar</th>
+                <th width="20%">Nama Lapangan</th>
+                <th width="13%">Jenis</th>
+                <th width="28%">Lokasi</th>
+                <th width="17%">Kondisi</th>
             </tr>
         </thead>
 
@@ -60,21 +88,20 @@
             @foreach ($lapangans as $lapangan)
                 @php
                     $path = public_path('lapangan/' . $lapangan->gambar);
-
                     $imageData = null;
 
-                    if (file_exists($path)) {
+                    if ($lapangan->gambar && file_exists($path)) {
                         $imageData =
                             'data:' . mime_content_type($path) . ';base64,' . base64_encode(file_get_contents($path));
                     }
                 @endphp
 
                 <tr>
-                    <td>{{ $lapangan->id }}</td>
+                    <td class="nomor">{{ $lapangan->id }}</td>
 
-                    <td>
+                    <td class="gambar">
                         @if ($imageData)
-                            <img src="{{ $imageData }}">
+                            <img src="{{ $imageData }}" alt="Gambar Lapangan">
                         @else
                             Tidak ada gambar
                         @endif
@@ -88,6 +115,10 @@
             @endforeach
         </tbody>
     </table>
+
+    <div class="footer">
+        Total Data Lapangan: {{ $lapangans->count() }}
+    </div>
 
 </body>
 

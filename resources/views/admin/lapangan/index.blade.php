@@ -4,34 +4,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Data Lapangan</title>
+    <title>Data Lapangan - Admin</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f6f7;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #252a2e;
+        }
+
+        .content {
+            padding: 35px 15px;
+        }
+
+        .card {
+            border: 1px solid #e1e4e6;
+            border-radius: 5px;
+        }
+
+        .btn-success {
+            background: #176b4b;
+            border-color: #176b4b;
+        }
+
+        .btn-success:hover {
+            background: #12563c;
+        }
+
+        .table th,
+        .table td {
+            vertical-align: middle;
+        }
+
+        .gambar-lapangan {
+            width: 85px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+    </style>
 </head>
 
-<body class="bg-light">
+<body>
 
-    <nav class="navbar navbar-dark bg-dark px-4">
+    <nav class="navbar navbar-dark px-4 py-3">
         <a class="navbar-brand" href="{{ route('admin.dashboard') }}">
             ADMIN LAPANGAN OLAHRAGA
         </a>
 
         <form action="{{ route('logout') }}" method="POST">
             @csrf
-            <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+            <button type="submit" class="btn btn-outline-light btn-sm">
+                Logout
+            </button>
         </form>
     </nav>
 
-    <div class="container py-4">
+    <div class="container content">
 
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <div>
-                <h3>Data Lapangan</h3>
-                <p class="text-muted">Kelola data lapangan olahraga.</p>
+                <h3 class="mb-1">Data Lapangan</h3>
+                <p class="text-muted mb-0">
+                    Kelola data lapangan olahraga.
+                </p>
             </div>
 
-            <div>
+            <div class="d-flex gap-2">
                 <a href="{{ route('admin.lapangan.pdf') }}" class="btn btn-danger">
                     Export PDF
                 </a>
@@ -48,11 +93,11 @@
             </div>
         @endif
 
-        <div class="card border-0 shadow-sm">
+        <div class="card bg-white">
             <div class="card-body">
 
                 <div class="table-responsive">
-                    <table id="tabelLapangan" class="table table-bordered table-striped">
+                    <table id="tabelLapangan" class="table table-bordered table-hover align-middle">
                         <thead class="table-dark">
                             <tr>
                                 <th>ID</th>
@@ -71,8 +116,8 @@
                                     <td>{{ $lapangan->id }}</td>
 
                                     <td>
-                                        <img src="{{ asset('lapangan/' . $lapangan->gambar) }}" width="80"
-                                            height="55" style="object-fit: cover;">
+                                        <img src="{{ asset('lapangan/' . $lapangan->gambar) }}"
+                                            alt="Gambar {{ $lapangan->nama_lapangan }}" class="gambar-lapangan">
                                     </td>
 
                                     <td>{{ $lapangan->nama_lapangan }}</td>
@@ -81,21 +126,23 @@
                                     <td>{{ $lapangan->kondisi }}</td>
 
                                     <td>
-                                        <a href="{{ route('admin.lapangan.edit', $lapangan->id) }}"
-                                            class="btn btn-warning btn-sm">
-                                            Edit
-                                        </a>
+                                        <div class="d-flex gap-1">
+                                            <a href="{{ route('admin.lapangan.edit', $lapangan->id) }}"
+                                                class="btn btn-warning btn-sm">
+                                                Edit
+                                            </a>
 
-                                        <form action="{{ route('admin.lapangan.destroy', $lapangan->id) }}"
-                                            method="POST" class="d-inline"
-                                            onsubmit="return confirm('Yakin ingin menghapus data ini?')">
-                                            @csrf
-                                            @method('DELETE')
+                                            <form action="{{ route('admin.lapangan.destroy', $lapangan->id) }}"
+                                                method="POST"
+                                                onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                                                @csrf
+                                                @method('DELETE')
 
-                                            <button type="submit" class="btn btn-danger btn-sm">
-                                                Hapus
-                                            </button>
-                                        </form>
+                                                <button type="submit" class="btn btn-danger btn-sm">
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach

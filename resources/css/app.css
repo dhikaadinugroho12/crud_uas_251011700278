@@ -1,9 +1,47 @@
-@import 'tailwindcss';
+/* Pengaturan dasar website */
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+* {
+    box-sizing: border-box;
+}
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #252a2e;
+    background-color: #f5f6f7;
+}
+
+/* Warna utama */
+
+:root {
+    --warna-gelap: #252a2e;
+    --warna-hijau: #176b4b;
+    --warna-putih: #ffffff;
+}
+
+/* Tombol utama */
+
+.btn-success {
+    background-color: var(--warna-hijau);
+    border-color: var(--warna-hijau);
+}
+
+.btn-success:hover {
+    background-color: #12563c;
+    border-color: #12563c;
+}
+
+/* Tampilan gambar */
+
+img {
+    max-width: 100%;
+}
+
+/* Tampilan layar HP */
+
+@media (max-width: 768px) {
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
 }
