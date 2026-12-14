@@ -209,19 +209,12 @@
 
 
     <!-- Footer -->
-    <footer>
-        <div class="container d-flex justify-content-between flex-wrap">
 
-            <p class="mb-0">
+    <footer class="py-4" style="background: #1f262c;">
+        <div class="container text-center">
+            <p class="text-white mb-0">
                 © 2026 Data Lapangan Olahraga. All rights reserved.
             </p>
-
-            <div>
-                <a href="/" class="text-white text-decoration-none me-3">Beranda</a>
-                <a href="/about" class="text-white text-decoration-none me-3">Tentang</a>
-                <a href="/contact" class="text-white text-decoration-none">Kontak</a>
-            </div>
-
         </div>
     </footer>
 
