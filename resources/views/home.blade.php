@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -137,8 +136,7 @@
                 DATA LAPANGAN OLAHRAGA
             </a>
 
-            <button class="navbar-toggler bg-light" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menu">
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -175,8 +173,7 @@
     <section class="hero">
 
         @if ($lapangans->count() > 0 && $lapangans->first()->gambar)
-            <img src="{{ asset('lapangan/' . $lapangans->first()->gambar) }}"
-                alt="Lapangan olahraga">
+            <img src="{{ asset('lapangan/' . $lapangans->first()->gambar) }}" alt="Lapangan olahraga">
         @endif
 
         <div class="container hero-content">
@@ -214,7 +211,6 @@
         <div class="row g-4">
 
             @forelse ($lapangans->take(3) as $lapangan)
-
                 <div class="col-md-4">
 
                     <div class="card">
@@ -247,8 +243,7 @@
                                 Kondisi : {{ $lapangan->kondisi }}
                             </p>
 
-                            <a href="/data-lapangan"
-                                class="btn btn-hijau w-100 mt-2">
+                            <a href="/data-lapangan" class="btn btn-hijau w-100 mt-2">
                                 Lihat Data
                             </a>
 
@@ -262,7 +257,6 @@
                 <div class="col-12 text-center py-5">
                     <p>Belum ada data lapangan olahraga.</p>
                 </div>
-
             @endforelse
 
         </div>
@@ -270,23 +264,18 @@
 
 
     <!-- Footer -->
-    <footer>
-        <div class="container d-flex justify-content-between flex-wrap">
 
-            <p class="mb-0">
+    <footer class="py-4" style="background: #1f262c;">
+        <div class="container text-center">
+            <p class="text-white mb-0">
                 © 2026 Data Lapangan Olahraga. All rights reserved.
             </p>
-
-            <div>
-                <a href="/" class="text-white text-decoration-none me-3">Beranda</a>
-                <a href="/about" class="text-white text-decoration-none me-3">Tentang</a>
-                <a href="/contact" class="text-white text-decoration-none">Kontak</a>
-            </div>
-
         </div>
     </footer>
+
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
+
 </html>
